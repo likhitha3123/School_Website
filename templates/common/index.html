@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>School Management System</title>
+  <style>
+    footer a{
+      color: grey;
+    }
+    footer a:hover{
+      color: white;
+    }
+    footer{
+      background-color: #16213e;
+      /* background: linear-gradient(to Right, rgb(174, 243, 161,08),rgb(245, 202, 134)); */
+    }
+  </style>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='assets/css/main.css') }}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <img src="{{ url_for('static', filename='assets/img/img.png') }}" style="border-radius: 20px;" alt="">
+        <h1 class="sitename" style="color: rgb(255, 115, 0);">Akshara</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/" style="color:orange;">Home</a></li>
+          <li><a href="{{ url_for('common.about') }}">About</a></li>
+          <li><a href="{{ url_for('common.faculty') }}">Faculty</a></li>
+          <li><a href="{{ url_for('common.contact') }}">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" style="color:white;background-color: orange;" href="{{ url_for('auth.login') }}">Login</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="{{ url_for('static', filename='assets/img/hero-bg.jpg') }}" alt="" data-aos="fade-in">
+
+      <div class="container">
+        <h2 data-aos="fade-up" data-aos-delay="100">Learning Today,<br>Leading Tomorrow</h2>
+        <p data-aos="fade-up" data-aos-delay="200">Welcome to our School Management System</p>
+        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+          <a href="{{ url_for('auth.login') }}" class="btn-get-started" style="background-color:rgb(255, 115, 0) ;">Get
+            Started</a>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="100">
+            <img src="{{ url_for('static', filename='assets/img/about.jpg') }}" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-6 order-2 order-lg-1 content" data-aos="fade-up" data-aos-delay="200">
+            <h3>Glimpse of our School</h3>
+            <p class="fst-italic">
+              Akshara International schools are imbued with the spirit of innovation and excellence, ensuring a
+              nurturing environment for students to thrive and flourish.
+            </p>
+            <ul>
+              <li><i class="bi bi-check-circle"></i> <span>Under the visionary leadership of Jagan Mohan Rao
+                  Arishnapally.</span></li>
+              <li><i class="bi bi-check-circle"></i> <span>The entrepreneurial giant from Hyderabad and founder of
+                  Indwell Group.</span></li>
+              <li><i class="bi bi-check-circle"></i> <span>Akshara paves the way for progressive education, instilling
+                  values that go beyond academics.</span></li>
+            </ul>
+            <!-- <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a> -->
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Counts Section -->
+    <section id="counts" class="section counts light-background" >
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end={{total_Students}} data-purecounter-duration="1"
+                class="purecounter"></span>
+              <p>Students</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span style="color:rgb(255, 115, 0) ;" data-purecounter-start="0" data-purecounter-end={{total_Subject}}
+                data-purecounter-duration="1" class="purecounter"></span>
+              <p>Subjects</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end={{total_Classes}} data-purecounter-duration="1"
+                class="purecounter"></span>
+              <p>Classes</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span style="color:rgb(255, 115, 0) ;" data-purecounter-start="0" data-purecounter-end={{total_Teacher}}
+                data-purecounter-duration="1" class="purecounter"></span>
+              <p>Trainers</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Counts Section -->
+    <!-- FEATURES -->
+    <section style="padding:70px 0;background:#dedddc">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 style="font-family:'Poppins',sans-serif;font-weight:800;color:var(--navy)">Why Choose <span style="color:rgb(255, 115, 0) ;">AKSHARA?</span></h2>
+          <p class="text-muted">A holistic learning environment designed for every child's growth</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feat-card">
+              <div class="feat-icon" style="background:#FFF0E8"><i class="bi bi-award-fill"
+                  style="color:var(--primary)"></i></div>
+              <h5>Academic Excellence</h5>
+              <p>CBSE-affiliated curriculum with expert teachers ensuring top board results and competitive exam success
+                every year.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feat-card">
+              <div class="feat-icon" style="background:#E8F0FF"><i class="bi bi-shield-check" style="color:#0F3460"></i>
+              </div>
+              <h5>Safe Campus</h5>
+              <p>24/7 CCTV monitoring, trained security staff, and strict safety protocols ensure every student's
+                well-being on campus.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="feat-card">
+              <div class="feat-icon" style="background:#F0FFF4"><i class="bi bi-laptop" style="color:#0D9276"></i></div>
+              <h5>Digital Learning</h5>
+              <p>Modern smart classrooms, digital attendance, online marks tracking, and parent communication portal for
+                transparency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <footer style="color: grey; margin: 0%; padding: 0%;" >
+    <div class="container m-4 p-4">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="brand-f">📚 AKSHARA SMS</div>
+          <p style="font-size:.88rem;margin-bottom:14px ; padding: 5px;">12, Shiksha Marg, Sector 15<br>New Delhi – 110001, India</p>
+          <p style="font-size:.88rem"><i class="bi bi-telephone me-2" style="color:#FF8C42"></i>+91 98765 43210</p>
+          <p style="font-size:.88rem"><i class="bi bi-envelope me-2" style="color:#FF8C42"></i>info@AKSHARA.edu.in</p>
+        </div>
+        <div class="col-lg-2 col-md-3" style="margin: auto;">
+          <h5 style="color:#FF8C42; font-weight: bold;">Quick Links</h5>
+          <a href="/">Home</a><br><a href="{{ url_for('common.about') }}">About Us</a><br>
+          <a href="{{ url_for('common.faculty') }}">Faculty</a><br>
+          <a href="{{ url_for('common.contact') }}">Contact</a><br>
+          <a href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+        <div class="col-lg-2 col-md-3 " style="margin: auto;">
+          <h5 style="color:rgb(255, 115, 0); font-weight: bold;">Features</h5>
+          <a href="#">Digital Attendance</a><a href="#">Online Marks</a>
+          <a href="#">Parent Portal</a><a href="#">Report Cards</a>
+        </div>
+      </div>
+      <hr style="color: grey;">
+      <div class="copy" style="text-align: center;">© 2024 AKSHARA School Management System. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <!-- <div id="preloader"></div> -->
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+
+  <!-- Main JS File -->
+  <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+
+</html>

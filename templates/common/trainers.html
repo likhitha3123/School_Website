@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Faculty - School Management System</title>
+  <style>
+    footer a{
+      color: grey;
+    }
+    footer a:hover{
+      color: white;
+    }
+    footer{
+      background-color: #16213e;
+      /* background: linear-gradient(to Right, rgb(174, 243, 161,08),rgb(245, 202, 134)); */
+    }
+  </style>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='assets/css/main.css') }}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <img src="{{ url_for('static', filename='assets/img/img.png') }}" style="border-radius: 20px;" alt="">
+        <h1 class="sitename" style="color: rgb(255, 115, 0);">Akshara</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="{{ url_for('common.about') }}">About</a></li>
+          <li><a href="{{ url_for('common.faculty') }}" class="active">Faculty</a></li>
+          <li><a href="{{ url_for('common.contact') }}">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" style="color:white;background-color: orange;" href="{{ url_for('auth.login') }}">Login</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>Our Faculty</h1>
+              <p class="mb-0">Meet our experienced and dedicated team of teachers who are committed to providing quality education.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div><!-- End Page Title -->
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="section trainers">
+
+      <div class="container">
+
+        {% if teachers %}
+        <!-- Dynamic teachers from database -->
+        <div class="row gy-5">
+          {% for teacher in teachers %}
+          <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
+            <div class="member-img">
+              <img src="{{ url_for('static', filename='uploads/' + teacher.photo) }}" class="img-fluid" alt="">
+               <!-- if teacher.photo else url_for('static', filename='uploads/default.png') -->
+              <!-- <img src="{{ url_for('static', filename='assets/img/trainers/trainer-1.jpg') }}" class="img-fluid" alt=""> -->
+              <div class="social">
+                <a href="#"><i class="bi bi-twitter-x"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+            <div class="member-info text-center">
+              <h4>{{ teacher.user.name if teacher.user else 'Teacher' }}</h4>
+              <span>{{ teacher.qualification if teacher.qualification else 'Faculty' }}</span>
+              <p>Experience: {{ teacher.experience if teacher.experience else 'N/A' }} years</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- Static fallback when no teachers in DB yet -->
+        
+        {% endif %}
+
+      </div>
+
+    </section><!-- /Trainers Section -->
+
+  </main>
+
+  <footer style="color: grey; margin: 0%; padding: 0%;" >
+    <div class="container m-4 p-4">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="brand-f">📚 AKSHARA SMS</div>
+          <p style="font-size:.88rem;margin-bottom:14px ; padding: 5px;">12, Shiksha Marg, Sector 15<br>New Delhi – 110001, India</p>
+          <p style="font-size:.88rem"><i class="bi bi-telephone me-2" style="color:#FF8C42"></i>+91 98765 43210</p>
+          <p style="font-size:.88rem"><i class="bi bi-envelope me-2" style="color:#FF8C42"></i>info@AKSHARA.edu.in</p>
+        </div>
+        <div class="col-lg-2 col-md-3" style="margin: auto;">
+          <h5 style="color:#FF8C42; font-weight: bold;">Quick Links</h5>
+          <a href="/">Home</a><br><a href="{{ url_for('common.about') }}">About Us</a><br>
+          <a href="{{ url_for('common.faculty') }}">Faculty</a><br>
+          <a href="{{ url_for('common.contact') }}">Contact</a><br>
+          <a href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+        <div class="col-lg-2 col-md-3 " style="margin: auto;">
+          <h5 style="color:rgb(255, 115, 0); font-weight: bold;">Features</h5>
+          <a href="#">Digital Attendance</a><a href="#">Online Marks</a>
+          <a href="#">Parent Portal</a><a href="#">Report Cards</a>
+        </div>
+      </div>
+      <hr style="color: grey;">
+      <div class="copy" style="text-align: center;">© 2024 AKSHARA School Management System. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+
+  <!-- Main JS File -->
+  <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+<!-- for every records and fetching details tables page add pagination part i will give mhy example previous code 
+
+```python
+ page = int(request.args.get("page", 1))
+    limit = int(request.args.get("limit", 10))
+
+    pagination = db.paginate(
+    students_data.query.filter_by(
+        user_id=session["user_id"]
+    ).order_by(students_data.sno),
+    page=page,
+    per_page=limit,
+    error_out=False
+    )
+    print("SESSION USER ID:", session.get("user_id"))
+    print("TOTAL STUDENTS:", students_data.query.count())
+    # print(pagination)
+    records = [i.to_dict() for i in pagination.items]
+    print(records)
+    return jsonify({
+        "data": records,
+        "total": pagination.total
+    })
+
+```
+
+
+```html
+let currentPage = 1;
+        const limit = 3;
+        async function loadData(page = 1) {
+            try {
+                currentPage = page;
+                const response = await fetch(`/view?page=${page}&limit=${limit}`);
+
+container.appendChild(table);
+                createPagination(totalRecords);
+```
+
+like this use simple code like this only for every page where ever we are showing records -->
+
+</html>

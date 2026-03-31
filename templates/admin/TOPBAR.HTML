@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <header id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+            <a href="/" class="logo d-flex align-items-center me-auto">
+                <img src="{{ url_for('static', filename='assets/img/img.png') }}" style="border-radius: 20px;" alt="">
+                <h1 class="sitename" style="color: rgb(255, 115, 0);">Akshara</h1>
+            </a>
+            <a href="/logout" class="nav-link btn-getstarted"
+                style="font-weight: bold; font-size: medium;color: rgb(255, 115, 0)">Logout</a>
+        </div>
+    </header>
+</body>
+</html>

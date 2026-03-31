@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- ── Mobile Sidebar Toggle (responsive) ── -->
+<button id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+  <i class="bi bi-list"></i>
+</button>
+<div id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <div class="dash-sidebar">
+        <div class="sidebar-brand d-flex align-items-center">
+            <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+                <h5>Admin Panel</h5>
+            </div>
+        </div>
+        <div class="nav-section-label">Main Menu</div>
+        <div class="nav-item"><a href="/admin/dashboard" class="nav-link-item {%if active_page == 'dashboard'%}active {%endif%}"><i class="bi bi-speedometer2"></i>
+                Dashboard</a></div>
+        <div class="nav-item"><a href="/admin/manage-teachers" class="nav-link-item {%if active_page == 'manage_teachers'%}active {%endif%}"><i
+                    class="bi bi-person-workspace"></i> Manage Teachers</a></div>
+        <div class="nav-item"><a href="/admin/manage-students" class="nav-link-item {%if active_page == 'manage_students'%}active {%endif%}"><i class="bi bi-people-fill"></i>
+                Manage Students</a></div>
+        <div class="nav-item"><a href="/admin/manage-classes" class="nav-link-item {%if active_page == 'manage_classes'%}active {%endif%}"><i class="bi bi-building"></i>
+                Manage Classes</a></div>
+        <div class="nav-item"><a href="/admin/manage-subjects" class="nav-link-item {%if active_page == 'manage_subjects'%}active {%endif%}"><i class="bi bi-book-fill"></i>
+                Manage Subjects</a></div>
+        <div class="nav-item"><a href="/admin/teacher-assignments" class="nav-link-item {%if active_page == 'assign_teacher'%}active {%endif%}"><i
+                    class="bi bi-diagram-3-fill"></i> Assignments</a></div>
+        <hr>
+        <div class="nav-item"><a href="/logout" class="nav-link-item logout-link"><i class="bi bi-box-arrow-left"></i>
+                Logout</a></div>
+    </div>
+
+<script>
+/* ── Mobile Sidebar Toggle ── */
+function toggleSidebar() {
+  document.querySelector('.dash-sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.querySelector('.dash-sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+</script>
+</body>
+</html>
